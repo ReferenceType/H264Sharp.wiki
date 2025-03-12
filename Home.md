@@ -15,7 +15,7 @@ Welcome to the documentation for my project! This wiki provides detailed informa
 ## Getting Started
 
 To get started with this project, please refer to the following:
--   [Quick Start Tutorial](Quick-Start-Tutorial)
+-   [Quick Start Guide](Quick-Start)
 
 ---
 
