@@ -14,10 +14,10 @@ The `H264Encoder` class provides an H.264 encoder based on Cisco's OpenH264 libr
 
 ## Overview
 
-The `H264Encoder` class wraps the Cisco OpenH264 library to provide efficient H.264 encoding capabilities. It supports various initialization modes, runtime configuration adjustments, and different input image formats.
+The `H264Encoder` class wraps the Cisco OpenH264 library and acts as a facade for ease of use. It supports various initialization modes, runtime configuration adjustments, and different input image formats.
 
 ### Features:
-- Encodes RGB and YUV images to H.264.
+- Encodes RGB,BGR,RGBA,BGRA and YUV(I420Planar or NV12 interleaved) images to H.264.
 - Supports runtime configuration adjustments (bitrate, FPS, options).
 - Provides multiple initialization methods for different scenarios.
 - Implements `IDisposable` for proper resource management.
@@ -28,8 +28,8 @@ The `H264Encoder` class wraps the Cisco OpenH264 library to provide efficient H.
 
 | Constructor | Description |
 |------------|-------------|
-| `H264Encoder()` | Creates a new instance using the default Cisco DLL name. |
-| `H264Encoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path. |
+| `H264Encoder()` | Creates a new instance using the default Cisco DLL name which is defined in. `Defines.CiscoDllName` |
+| `H264Encoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path.(LoadLibraryW on windows,dlopen with RTLD_LAZY on linux) |
 
 ---
 
@@ -46,10 +46,10 @@ The `H264Encoder` class wraps the Cisco OpenH264 library to provide efficient H.
 | Method | Return Type | Description |
 |--------|------------|-------------|
 | `GetDefaultParameters()` | `TagEncParamExt` | Retrieves the default advanced configuration parameters. |
-| `Initialize(int width, int height, int bitrate, int fps, ConfigType configType)` | `int` | Initializes the encoder with basic parameters and a configuration type. |
+| `Initialize(int width, int height, int bitrate, int fps, ConfigType configType)` | `int` | Initializes the encoder with basic parameters and a pre-configured configuration type. |
 | `Initialize(TagEncParamBase param)` | `int` | Initializes the encoder with base encoding parameters. |
 | `Initialize(TagEncParamExt param)` | `int` | Initializes the encoder with advanced encoding parameters. |
-| `ForceIntraFrame()` | `bool` | Forces an intra frame on the next encode. |
+| `ForceIntraFrame()` | `bool` | Forces an intra frame(IDR) on the next encode. |
 | `SetMaxBitrate(int target)` | `void` | Sets the maximum bitrate. |
 | `SetTargetFps(float target)` | `void` | Sets the target frames per second. |
 | `GetOption<T>(ENCODER_OPTION option, out T value)` | `bool` | Gets an encoder option. |
@@ -57,8 +57,8 @@ The `H264Encoder` class wraps the Cisco OpenH264 library to provide efficient H.
 | `SetOption<T>(ENCODER_OPTION option, T value)` | `bool` | Sets an encoder option. |
 | `Encode(RgbImage im, out EncodedData[] ed)` | `bool` | Encodes an RGB image. |
 | `Encode(YUVNV12ImagePointer yuv, out EncodedData[] ed)` | `bool` | Encodes a YUV NV12 image. |
-| `Encode(YUVImagePointer yuv, out EncodedData[] ed)` | `bool` | Encodes a YUV 420P image. |
-| `Encode(YuvImage yuv, out EncodedData[] ed)` | `bool` | Encodes a YuvImage. |
+| `Encode(YUVImagePointer yuv, out EncodedData[] ed)` | `bool` | Encodes a YUV I420P image. |
+| `Encode(YuvImage yuv, out EncodedData[] ed)` | `bool` | Encodes a YUV I420P image from reference. |
 | `Dispose()` | `void` | Disposes of the encoder and releases native resources. |
 
 ---
@@ -69,10 +69,11 @@ The `H264Encoder` class wraps the Cisco OpenH264 library to provide efficient H.
 | `ScreenCaptureBasic`| Standard setting for screen capture.
 | `CameraCaptureAdvanced`| Advanced configuration for camera capture.
 | `ScreenCaptureAdvanced`| Advanced configuration for screen capture.
-| `CameraCaptureAdvancedHP`| Advanced camera capture with parallel encoder.
-| `ScreenCaptureAdvancedHp`| Advanced screen capture with parallel encoder.
+| `CameraCaptureAdvancedHP`| Advanced camera capture with parallel encoder(might sacrifice quality).
+| `ScreenCaptureAdvancedHp`| Advanced screen capture with parallel encoder(might sacrifice quality).
 ---
 ## Usage Examples
+Encoder(also Decoder) is a stateful object and you should manage the lifetimes on your program.
 ### Creating and Initializing an Encoder with Basic Parameters
 
 ```csharp
@@ -82,7 +83,7 @@ using (var encoder = new H264Encoder())
     int height = 720;
     int bitrate = 2000000; // 2 Mbps
     int fps = 30;
-    ConfigType configType = ConfigType.CameraBasic;
+    ConfigType configType = ConfigType.CameraCaptureAdvanced;
 
     encoder.Initialize(width, height, bitrate, fps, configType);
 
@@ -104,9 +105,9 @@ using (var encoder = new H264Encoder())
     // modify the parameters..
     encoder.Initialize(param);
 
-    // Encode an RgbImage
-    RgbImage image = new RgbImage(ImageFormat.Rgb, 800, 600);
-    if (encoder.Encode(image, out EncodedData[] encodedData))
+    // Encode an YUV NV12(emulate some source)
+    var nv12 = new YUVNV12ImagePointer(...);
+    if (encoder.Encode(nv12, out EncodedData[] encodedData))
     {
         // Process encoded data
     }
