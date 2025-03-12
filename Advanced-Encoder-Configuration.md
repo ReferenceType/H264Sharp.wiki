@@ -1,6 +1,13 @@
 # Advanced H.264 Encoder Configuration
 
 The OpenH264 library provides extensive configuration options to fine-tune the H.264 encoding process. This section details the advanced configuration parameters available through the `TagEncParamExt` structure, demonstrating how to customize encoding behavior for various scenarios.
+## Table of Contents
+- [Configuration Parameters](#configuration-parameters)
+- [Basic Settings](#basic-settings)
+- [Spatial Layer Settings](#spatial-layer-settings)
+- [Advanced Settings](#advanced-settings)
+- [Quality Enhancements](#quality-enhancements)
+- [Usage Example](#usage-example)
 
 ## Configuration Parameters
 
@@ -18,8 +25,8 @@ The `TagEncParamExt` structure encapsulates a wide range of encoding parameters.
 | `iSpatialLayerNum` | `int` | Specifies the number of spatial layers for scalable video coding (SVC). | `iSpatialLayerNum = 1` (no spatial scalability) |
 | `iRCMode` | `RC_MODES` | Sets the rate control mode, such as constant bitrate (`RC_BITRATE_MODE`). | `RC_MODES.RC_BITRATE_MODE` |
 
-### Spatial Layer Settings (`sSpatialLayers[0]`)
-
+### Spatial Layer Settings 
+(`sSpatialLayers[0]`)
 | Parameter | Type | Description | Example |
 |---|---|---|---|
 | `iVideoWidth` | `int` | Sets the width of the spatial layer, if spatial scalability is enabled. | `iVideoWidth = 0` |
@@ -69,7 +76,7 @@ The `TagEncParamExt` structure encapsulates a wide range of encoding parameters.
 
 
 
-## Example Usage
+## Usage Example
 
 ```csharp
 encoder = new H264Encoder();
