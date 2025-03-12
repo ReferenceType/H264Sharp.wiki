@@ -9,6 +9,7 @@ The `H264Encoder` class provides an H.264 encoder based on Cisco's OpenH264 libr
 - [Methods](#methods)
 - [Usage Examples](#usage-examples)
 - [Premade Configurations](#premade-configurations)
+- [Remarks](#remarks)
 
 ---
 
@@ -132,3 +133,10 @@ if (encoder.GetOption(ENCODER_OPTION.ENCODER_OPTION_IDR_INTERVAL, out idrInterva
     }
 }
 ```
+
+## Remarks
+`bool value = encoder.Encode(..,out EncodedData[] encodedData)` returns a bool value which indicates encoding is actually performed or not. if the Boolean value is `false` it means frame is skipped. This generally happens to hit the target bit rate. 
+
+
+On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.
+Decoder can work with both frame by frame or merged, That is, you can either give the frames one by one, or merge them together into contiguous bytes and do one shot decoding.
