@@ -5,8 +5,8 @@ The `Converter` class provides static methods for image format conversions, memo
 ## Table of Contents
 - [Overview](#overview)
 - [Static Methods](#static-methods)
+- [Converter Options](#converter-options)
 - [Usage Examples](#usage-examples)
-- [ConverterOption Enum](#converteroption-enum)
 
 ---
 
@@ -43,6 +43,7 @@ The `Converter` class is designed to provide efficient image conversion and memo
 | `Downscale(RgbImage from, RgbImage to, int multiplier)` | `void` | Downscales an image by a given factor. |
 
 ---
+## Converter Options
 | Name                   | Description                                                                                                                                                                                                                                                                                          |
 |------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | NumThreads             | Number of chunks that image is divided and sent to threadpool.                                                                                                                                                                                                                                     |
