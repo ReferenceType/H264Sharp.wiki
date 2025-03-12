@@ -16,11 +16,11 @@ The `YuvImage` class represents a YUV420 planar image. It handles memory allocat
 The `YuvImage` class is designed to manage YUV420 images using unmanaged memory for performance efficiency. It supports creating instances with allocated memory or referencing existing image data.
 
 ### Features:
-- Supports YUV420 planar format.
+- Represents YUV420 planar format.
 - Handles both allocated and referenced unmanaged memory.
 - Provides a method to retrieve the raw byte data.
 - Implements `IDisposable` for proper memory management.
-
+- Only disposes unmanaged memory if its allocated by this class(owns).
 ---
 
 ## Constructors
@@ -40,7 +40,7 @@ The `YuvImage` class is designed to manage YUV420 images using unmanaged memory 
 | `Width` | `int` | The image width in pixels. |
 | `Height` | `int` | The image height in pixels. |
 | `strideY` | `int` | The number of bytes per row in the Y plane. |
-| `strideUV` | `int` | The number of bytes per row in the U and V planes. |
+| `strideUV` | `int` | The number of bytes per row in the U and V planes.(one of them, both strides assumed the same) |
 | `ImageBytes` | `IntPtr` | Pointer to the image data in unmanaged memory. |
 
 ---
