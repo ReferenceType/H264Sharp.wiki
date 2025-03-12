@@ -118,7 +118,7 @@ using (var decoder = new H264Decoder())
     * The return value of any `Decode` call indicates whether an image was produced on decode operation.
     * A return value of `false` signifies that no image was produced, and the referenced container (e.g., `ref RgbImage img`) remains unmodified.
 
-* **Decoding State (`DecodingState`):**
+* **Decoding State :**
     * The `DecodingState` enumerates decoder errors and status.
     * It is possible for a frame to yield `dsErrorFree` while returning `false`. This is expected and indicates that the decoder requires additional frames to produce a complete image.
     * It is crucial to check the `DecodingState` for error conditions, particularly in lossy transmission scenarios.
