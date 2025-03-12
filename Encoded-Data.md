@@ -4,7 +4,6 @@ The `EncodedData` struct represents H.264 encoded data after encoding operation.
 
 ## Table of Contents
 - [Overview](#overview)
-- [Struct Definition](#struct-definition)
 - [Properties](#properties)
 - [Methods](#methods)
 - [Usage Examples](#usage-examples)
@@ -50,7 +49,7 @@ The `EncodedData` struct encapsulates the encoded H.264 data along with metadata
 | CopyAllTo(this EncodedData[] datas, byte[] toBuffer, int startIndex) | int         | Copies an array of EncodedData to a provided buffer in contiguous order.   |
 | GetTotalSize(this EncodedData[] datas)          | int         | Gets the total size of all bytes in the collection.                         |
 
-## Examples
+## Usage Examples
 ### Copying Encoded Data to a Byte Array
 ```csharp
 byte[] buffer = new byte[encodedData.Length + 10];
