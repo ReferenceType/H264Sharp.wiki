@@ -6,10 +6,9 @@ Welcome to the documentation for my project! This wiki provides detailed informa
 
 -   [Getting Started](#getting-started)
 -   [Classes](#classes)
--   [Structures and Enums](#structures-and-enums)
+-   [Data Containers](#data-containers)
 -   [Advanced Configuration](#advanced-configuration)
 -   [Usage Examples](#usage-examples)
--   [Contributing](#contributing)
 
 ---
 
@@ -24,33 +23,32 @@ To get started with this project, please refer to the following:
 
 ## Classes
 
--   **[H264Encoder](wiki/Encoder):** Provides H.264 encoding functionality using Cisco's OpenH264 library.
--   **[H264Decoder](classes/H264Decoder):** Provides H.264 decoding functionality using Cisco's OpenH264 library.
--   **[Converter](classes/Converter):** Offers image format conversion and memory management utilities.
--   **[RgbImage](classes/RgbImage):** Represents an RGB or RGBA image with memory management and manipulation methods.
-
+-   **[Encoder](wiki/Encoder):** Provides H.264 encoding functionality using Cisco's OpenH264 library.
+-   **[Decoder](wiki/Decoder):** Provides H.264 decoding functionality using Cisco's OpenH264 library.
+-   **[Converter](wiki/Converter):** Offers image format conversion and memory management utilities.
 ---
 
-## Structures and Enums
+## Data Containers
 
--   **[EncodedData](structures-enums/EncodedData):** Holds H.264 encoded data and metadata.
--   **[YuvImage](structures-enums/YuvImage):** Represents a YUV 420P image.
-
+-   **[YuvImage](wiki/YuvImage):** Represents a YUV 420P image.
+-   **[RgbImage](wiki/RgbImage):** Represents an RGB or RGBA image with memory management and manipulation methods.
+-   **[EncodedData](wiki/EncodedData):** Holds H.264 encoded data and metadata.
 ---
 
 ## Advanced Configuration
 
--   [Advanced H.264 Encoder Configuration](Advanced-Encoder-Configuration)
+-   [Advanced H.264 Encoder Configuration](wiki/Advanced-Encoder-Configuration)
 
 ---
 
 ## Usage Examples
 
--   [H264Encoder Usage Examples](classes/H264Encoder#usage-examples)
--   [H264Decoder Usage Examples](classes/H264Decoder#usage-examples)
--   [Converter Usage Examples](classes/Converter#usage-examples)
--   [RgbImage Usage Examples](classes/RgbImage#usage-examples)
--   [EncodedData Usage Examples](structures-enums/EncodedData#usage-examples)
+-   [H264Encoder Usage Examples](wiki/Encoder#usage-examples)
+-   [H264Decoder Usage Examples](wiki/Decoder#usage-examples)
+-   [Converter Usage Examples](wiki/Converter#usage-examples)
+-   [RgbImage Usage Examples](wiki/RgbImage#usage-examples)
+-   [YuvImageUsage Examples](wiki/YuvImage#usage-examples)
+-   [EncodedData Usage Examples](wiki/Encoded-Data#usage-examples)
 
 ---
 
