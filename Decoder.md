@@ -9,6 +9,7 @@ The `H264Decoder` class provides an H.264 decoder based on Cisco's OpenH264 libr
 - [Methods](#methods)
 - [Decoding State](#decoding-state)
 - [Usage Examples](#usage-examples)
+- [Remarks](#remarks)
 
 ---
 
@@ -111,3 +112,35 @@ using (var decoder = new H264Decoder())
     }
 }
 ```
+## Remarks
+
+**Decode Return Value:**
+    * The return value of any `Decode` call indicates whether an image was produced on decode operation.
+    * A return value of `false` signifies that no image was produced, and the referenced container (e.g., `ref RgbImage img`) remains unmodified.
+
+* **Decoding State (`DecodingState`):**
+    * The `DecodingState` enumerates decoder errors and status.
+    * It is possible for a frame to yield `dsErrorFree` while returning `false`. This is expected and indicates that the decoder requires additional frames to produce a complete image.
+    * It is crucial to check the `DecodingState` for error conditions, particularly in lossy transmission scenarios.
+        * `dsRefLost`: Indicates a loss of reference. No further images will be produced until an IDR (Instantaneous Decoding Refresh) frame is received. The encoder should trigger an IDR frame using `encoder.ForceIntraFrame()`.
+        * `dsDataErrorConcealed`: Signifies that an image was produced despite data errors (artifacts). These errors can be corrected with an IDR frame or an LTR (Long-Term Reference) refresh if LTR is enabled.
+
+* **`noDelay` Option:**
+    * It is strongly recommended to set the `noDelay` option to `true` during decoding. This minimizes decoding latency.
+
+* **`out YUVImagePointer yuv` Parameter:**
+    * This parameter provides a pointer to the decoder's internal YUV buffer.
+    * This buffer is ephemeral and will be overwritten on the next `Decode` call.
+    * The Y plane has 64 bytes of padding, and the UV planes have 32 bytes of padding. Therefore, the strides will be 64 and 32 bytes larger than the respective widths.
+
+* **`ref YuvImage yuv` Parameter:**
+    * This parameter copies the Cisco native YUV image into the provided `YuvImage` instance, excluding any padding.
+
+* **`ref RgbImage img` Parameter:**
+    * This parameter converts the native YUV image into the specified RGB, BGR, RGBA, or BGRA format of the `RgbImage` instance.
+
+
+
+
+
+
