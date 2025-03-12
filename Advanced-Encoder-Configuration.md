@@ -1,4 +1,4 @@
-# Advanced H.264 Encoder Configuration with OpenH264
+# Advanced H.264 Encoder Configuration
 
 The OpenH264 library provides extensive configuration options to fine-tune the H.264 encoding process. This section details the advanced configuration parameters available through the `TagEncParamExt` structure, demonstrating how to customize encoding behavior for various scenarios.
 
