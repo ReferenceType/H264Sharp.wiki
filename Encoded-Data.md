@@ -81,8 +81,6 @@ int totalSize = encodedDataArray.GetTotalSize();
 ```
 
 
-}
-
 ## Remarks
 On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.<br/>
 Decoder can work with both frame by frame or merged, That is, you can either give the frames one by one, or merge them together into contiguous bytes and do one shot decoding.
