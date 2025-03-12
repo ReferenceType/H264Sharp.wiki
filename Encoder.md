@@ -8,7 +8,7 @@ The `H264Encoder` class provides an H.264 encoder based on Cisco's OpenH264 libr
 - [Properties](#properties)
 - [Methods](#methods)
 - [Usage Examples](#usage-examples)
-- [ConfigType Enum](#configtype-enum)
+- [Premade Configurations](#premade-configurations)
 
 ---
 
