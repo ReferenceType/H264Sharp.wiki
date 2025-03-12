@@ -7,8 +7,8 @@ The `H264Decoder` class provides an H.264 decoder based on Cisco's OpenH264 libr
 - [Constructors](#constructors)
 - [Properties](#properties)
 - [Methods](#methods)
+- [Decoding State](#decoding-state)
 - [Usage Examples](#usage-examples)
-- [DecodingState Enum](#decodingstate-enum)
 
 ---
 
