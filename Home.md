@@ -24,7 +24,7 @@ To get started with this project, please refer to the following:
 
 ## Classes
 
--   **[H264Encoder](classes/H264Encoder):** Provides H.264 encoding functionality using Cisco's OpenH264 library.
+-   **[H264Encoder](wiki/Encoder):** Provides H.264 encoding functionality using Cisco's OpenH264 library.
 -   **[H264Decoder](classes/H264Decoder):** Provides H.264 decoding functionality using Cisco's OpenH264 library.
 -   **[Converter](classes/Converter):** Offers image format conversion and memory management utilities.
 -   **[RgbImage](classes/RgbImage):** Represents an RGB or RGBA image with memory management and manipulation methods.
