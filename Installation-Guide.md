@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Installation Guide
 
 ## Library Structure
 - The C++ `H264SharpNative` dll(or .so) acts as OpenH264 wrapper/facade and color format converter
