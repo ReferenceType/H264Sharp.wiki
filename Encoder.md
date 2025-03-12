@@ -135,8 +135,9 @@ if (encoder.GetOption(ENCODER_OPTION.ENCODER_OPTION_IDR_INTERVAL, out idrInterva
 ```
 
 ## Remarks
-`bool value = encoder.Encode(..,out EncodedData[] encodedData)` returns a bool value which indicates encoding is actually performed or not. if the Boolean value is `false` it means frame is skipped. This generally happens to hit the target bit rate. 
+- `bool value = encoder.Encode(..,out EncodedData[] encodedData)` returns a bool value which indicates encoding is actually performed or not. if the Boolean value is `false` it means frame is skipped. This generally happens to hit the target bit rate. 
 
-
-On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.
+- On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.
 Decoder can work with both frame by frame or merged, That is, you can either give the frames one by one, or merge them together into contiguous bytes and do one shot decoding.
+
+- Cisco Encoder only support YUV I420 planar. RGB and YUV NV12(interleaved UV) will be converted to YUV I420 planar internally. If your source is YUV format(YUV I420 or NV12), encoding operation is more efficient.
