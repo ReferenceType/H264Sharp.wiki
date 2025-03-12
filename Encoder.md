@@ -135,9 +135,20 @@ if (encoder.GetOption(ENCODER_OPTION.ENCODER_OPTION_IDR_INTERVAL, out idrInterva
 ```
 
 ## Remarks
-- `bool value = encoder.Encode(..,out EncodedData[] encodedData)` returns a bool value which indicates encoding is actually performed or not. if the Boolean value is `false` it means frame is skipped. This generally happens to hit the target bit rate. 
 
-- On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.
-Decoder can work with both frame by frame or merged, That is, you can either give the frames one by one, or merge them together into contiguous bytes and do one shot decoding.
+* **`encoder.Encode(...)` Return Value:**
+    * The `bool value = encoder.Encode(..., out EncodedData[] encodedData)` method returns a boolean value indicating whether encoding was performed.
+    * A return value of `false` signifies that the frame was skipped, typically to maintain the target bitrate.
 
-- Cisco Encoder only support YUV I420 planar. RGB and YUV NV12(interleaved UV) will be converted to YUV I420 planar internally. If your source is YUV format(YUV I420 or NV12), encoding operation is more efficient.
+* **`EncodedData` for IDR Frames (Single Layer):**
+    * For IDR frames in a single-layer encoding scenario (standard usage), the `Encode` method produces multiple `EncodedData` entries.
+    * The first `EncodedData` entry contains metadata and will not produce an image or an error when decoded.
+
+* **Decoder Input:**
+    * The decoder supports both frame-by-frame and merged input(EncodedData elements from single encode operation).
+    * You can provide encoded frames individually or concatenate them into a single contiguous byte array for one-shot decoding.
+
+* **Encoder Input Format:**
+    * The Cisco encoder exclusively supports YUV I420 planar format.
+    * RGB and YUV NV12 (interleaved UV) input formats are automatically converted to YUV I420 internally.
+    * Encoding is more efficient when the source is already in YUV I420 or NV12 format, as it minimizes conversion overhead.
