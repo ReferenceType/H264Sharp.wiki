@@ -32,7 +32,7 @@ To get started with this project, please refer to the following:
 
 -   **[YuvImage](wiki/YuvImage):** Represents a YUV 420P image.
 -   **[RgbImage](wiki/RgbImage):** Represents an RGB or RGBA image with memory management and manipulation methods.
--   **[EncodedData](wiki/EncodedData):** Holds H.264 encoded data and metadata.
+-   **[EncodedData](wiki/Encoded-Data):** Holds H.264 encoded data and metadata.
 ---
 
 ## Advanced Configuration
