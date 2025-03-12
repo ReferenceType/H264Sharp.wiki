@@ -7,7 +7,7 @@ The `Converter` class provides static methods for image format conversions, memo
 - [Static Methods](#static-methods)
 - [Converter Options](#converter-options)
 - [Usage Examples](#usage-examples)
-
+- [Remarks](#remarks)
 ---
 
 ## Overview
