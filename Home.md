@@ -6,7 +6,7 @@ Welcome! This wiki provides detailed information about the classes, structures, 
 
 To get started with this project, please refer to the following:
 -   [Installation Guide](wiki/installation-guide)
-
+-   [Tutorial](wiki/Tutorial)
 ---
 
 ## Classes
