@@ -1,5 +1,3 @@
-# Tutorial
-This tutorial is here to help you jumpstart your integration.
 
 ## Input Data
 
