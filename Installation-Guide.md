@@ -1,6 +1,8 @@
 # Installation Guide
 
 ## Library Structure
+![image](https://github.com/user-attachments/assets/688379af-a6ef-4365-936b-ba0a4e7e7a74)
+
 - The C++ `H264SharpNative` dll(or .so) acts as OpenH264 wrapper/facade and color format converter
 - H264Sharp.dll is .Net Standard 2.0 wrapper library for `H264SharpNative` and performs PInvoke to handle transcoding. 
 - H264SharpNative library is resolved by DllImport attribute i.e. `[DllImport(DllName, ...)]`
