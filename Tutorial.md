@@ -1,7 +1,7 @@
 
 ## Input Data
 
-You can map an already existing native RGB image source. RGB/BGR is mainly implemented because of OpenCV API where you can reference a BGR Mat. You can also reference a managed byte array with this class.
+You can map an already existing native RGB image source. BGR is mainly implemented because of OpenCV API where you can reference a BGR Mat. You can also reference a managed byte array with this class.
 
 ```csharp
 IntPtr nativeRGBImage = ..some source;
@@ -148,5 +148,58 @@ foreach (byte[] encoded in encodedFrames)
         // Do something with rgb
     }
 }
+```
+## WPF
+Yuo can write your rgb output to an image on wpf
+```xaml
+<Image x:Name="Decoded" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,10,10"></Image>
+```
+
+```csharp
+ void DrawEncodedImg(RgbImage frame)
+ {
+     Dispatcher.BeginInvoke(new Action(() =>
+     {
+         if (Decoded.Source == null)
+         {
+             Decoded.Source = new WriteableBitmap(frame.Width, frame.Height, 96, 96,
+                     PixelFormats.Bgr24, null);
+         }
+
+         var dst = (WriteableBitmap)Decoded.Source;
+         dst.Lock();
+         int width = frame.Width;
+         int height = frame.Height;
+         int step = frame.Stride;
+         int range = frame.Stride * frame.Height;
+
+         dst.WritePixels(new Int32Rect(0, 0, width, height), frame.NativeBytes, range, step);
+
+         dst.Unlock();
+         // You should pool the RgbImage containers since this switches to the UI thread. 
+         // Or sencronize and reuse the same container
+         pool.Add(frame);
+
+     }));
+ }
+```
+
+## OpenCV
+You can convert your Mat into input for the encoder without any copy. Here using OpenCvSharp with camera capture:
+
+```csharp
+ var capture = new VideoCapture(0, VideoCaptureAPIs.WINRT);
+ capture.Open(0);
+ Mat frame = new Mat();
+ while (captureActive)
+ {
+     if (capture.Read(frame))
+     {
+         var g = new RgbImage(ImageFormat.Bgr, frame.Width, frame.Height, (int)frame.Step(), new IntPtr(frame.DataPointer));
+         encodedSuccess = encoder.Encode(g, out EncodedData[] ec);
+     }
+        
+ }
+
 ```
 
