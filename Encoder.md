@@ -29,8 +29,8 @@ The `H264Encoder` class wraps the Cisco OpenH264 library and acts as a facade fo
 
 | Constructor | Description |
 |------------|-------------|
-| `H264Encoder()` | Creates a new instance using the default Cisco DLL name which is defined in. `Defines.CiscoDllName` |
-| `H264Encoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path.(LoadLibraryW on windows,dlopen with RTLD_LAZY on linux) |
+| `H264Encoder()` | Creates a new instance using the default Cisco DLL name which is defined in. `Defines.CiscoDllName` Will throw exception if library cant be found.|
+| `H264Encoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path.(LoadLibraryW on windows,dlopen with RTLD_LAZY on linux)Will throw exception if library cant be found. |
 
 ---
 
@@ -68,8 +68,8 @@ The `H264Encoder` class wraps the Cisco OpenH264 library and acts as a facade fo
 |--------|------------|
 | `CameraBasic`	| Standard setting for camera capture.
 | `ScreenCaptureBasic`| Standard setting for screen capture.
-| `CameraCaptureAdvanced`| Advanced configuration for camera capture.
-| `ScreenCaptureAdvanced`| Advanced configuration for screen capture.
+| `CameraCaptureAdvanced`| Advanced configuration aiming for more quality and complexity for camera capture.
+| `ScreenCaptureAdvanced`| Advanced configuration aiming for more quality and complexity for screen capture.
 | `CameraCaptureAdvancedHP`| Advanced camera capture with parallel encoder(might sacrifice quality).
 | `ScreenCaptureAdvancedHp`| Advanced screen capture with parallel encoder(might sacrifice quality).
 ---
@@ -138,14 +138,14 @@ if (encoder.GetOption(ENCODER_OPTION.ENCODER_OPTION_IDR_INTERVAL, out idrInterva
 
 * **`encoder.Encode(...)` Return Value:**
     * The `bool value = encoder.Encode(..., out EncodedData[] encodedData)` method returns a boolean value indicating whether encoding was performed.
-    * A return value of `false` signifies that the frame was skipped, typically to maintain the target bitrate.
+    * A return value of `false` signifies that the frame was skipped and `encodedData` will be empty, typically to maintain the target bitrate.
 
 * **`EncodedData` for IDR Frames (Single Layer):**
     * For IDR frames in a single-layer encoding scenario (standard usage), the `Encode` method produces multiple `EncodedData` entries.
     * The first `EncodedData` entry contains metadata and will not produce an image or an error when decoded.
 
 * **Decoder Input:**
-    * The decoder supports both frame-by-frame and merged input(EncodedData elements from single encode operation).
+    * The decoder supports both frame-by-frame and merged input(`EncodedData` elements from single encode operation).
     * You can provide encoded frames individually or concatenate them into a single contiguous byte array for one-shot decoding.
 
 * **Encoder Input Format:**
