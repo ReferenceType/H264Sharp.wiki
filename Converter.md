@@ -1,6 +1,12 @@
 # Converter Class
 
-The `Converter` class provides static methods for image format conversions, memory allocation, and configuration settings. It supports RGB, BGR, RGBA, BGRA to YUV420P conversions, YUV420P to RGB conversions, YUV NV12 to RGB conversions, YUV NV12 to YUV I420 conversions, and image downscaling.
+The `Converter` class provides static methods for image format conversions, memory allocation, and configuration settings. 
+
+Supported Conversions:
+- RGB, BGR, RGBA, BGRA <=> YUV I420
+- YUV NV12 => RGB, BGR, RGBA, BGRA
+- YUV NV12 => YUV I420
+
 
 ## Table of Contents
 - [Overview](#overview)
@@ -12,7 +18,7 @@ The `Converter` class provides static methods for image format conversions, memo
 
 ## Overview
 
-The `Converter` class is designed to provide efficient image conversion and memory management functionalities. It leverages native implementations for performance-critical operations and offers various configurations to optimize conversions.
+The `Converter` class is designed to provide efficient image conversion and memory management functionalities. It leverages SIMD native implementations for performance-critical operations and offers various configurations to optimize.
 
 ### Features:
 - RGB/BGR/RGBA/BGRA to YUV420P conversion.
@@ -30,17 +36,17 @@ The `Converter` class is designed to provide efficient image conversion and memo
 
 | Method | Return Type | Description |
 |--------|------------|-------------|
-| `SetConfig(ConverterConfig config)` | `void` | Sets global configuration for the converter. |
-| `GetCurrentConfig()` | `ConverterConfig` | Gets the current configuration. |
-| `SetOption(ConverterOption option, int value)` | `void` | Sets a configuration option. |
-| `AllocAllignedNative(int size)` | `IntPtr` | Allocates aligned native memory. |
+| `SetConfig(ConverterConfig config)` | `void` | Sets global configuration for the converter. If feature not supported flag will be overwritten |
+| `GetCurrentConfig()` | `ConverterConfig` | Gets the current configuration from native side. |
+| `SetOption(ConverterOption option, int value)` | `void` | Sets a configuration option. Useful when you need to set single parameter |
+| `AllocAllignedNative(int size)` | `IntPtr` | Allocates 64 byte aligned native memory. |
 | `FreeAllignedNative(IntPtr p)` | `void` | Frees native memory allocated by `AllocAllignedNative`. |
-| `Rgb2Yuv(RgbImage from, YuvImage yuv)` | `void` | Converts RGB, BGR, RGBA, BGRA to YUV420P. |
-| `Yuv2Rgb(YuvImage yuv, RgbImage image)` | `void` | Converts YUV420P image to RGB format. |
+| `Rgb2Yuv(RgbImage from, YuvImage yuv)` | `void` | Converts RGB, BGR, RGBA or BGRA to YUV420P. |
+| `Yuv2Rgb(YuvImage yuv, RgbImage image)` | `void` | Converts YUV420P image to RGB, BGR, RGBA or BGRA format. |
 | `Yuv2Rgb(YUVImagePointer yuv, RgbImage image)` | `void` | Converts YUV420P image to RGB format using `YUVImagePointer`. |
 | `Yuv2Rgb(YUVNV12ImagePointer yuv, RgbImage image)` | `void` | Converts YUV NV12 planar image to RGB format. |
 | `YuvNV12toYV12(YUVNV12ImagePointer nv12, YuvImage yv12)` | `void` | Converts YUV NV12 planar image to YUV I420. |
-| `Downscale(RgbImage from, RgbImage to, int multiplier)` | `void` | Downscales an image by a given factor. |
+| `Downscale(RgbImage from, RgbImage to, int multiplier)` | `void` | Downscales an image by a given factor. Width and Height is divided by the factor |
 
 ---
 ## Converter Options
