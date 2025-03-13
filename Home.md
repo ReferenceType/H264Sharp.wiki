@@ -2,16 +2,6 @@
 
 Welcome! This wiki provides detailed information about the classes, structures, and functionalities of the H264Sharp.
 
-## Table of Contents
-
--   [Getting Started](#getting-started)
--   [Classes](#classes)
--   [Data Containers](#data-containers)
--   [Advanced Configuration](#advanced-configuration)
--   [Usage Examples](#usage-examples)
-
----
-
 ## Getting Started
 
 To get started with this project, please refer to the following:
