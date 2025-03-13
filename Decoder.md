@@ -18,7 +18,7 @@ The `H264Decoder` class provides an H.264 decoder based on Cisco's OpenH264 libr
 The `H264Decoder` class wraps the Cisco OpenH264 library to provide efficient H.264 decoding capabilities. It supports various initialization modes, runtime configuration adjustments, and decoding to different output image formats.
 
 ### Features:
-- Decodes H.264 streams to YUV 420P or RGB images.
+- Decodes H.264 streams to YUV 420P or RGB, BGR, RGBA or BGRA images.
 - Supports runtime configuration adjustments (options).
 - Provides multiple decoding methods for different scenarios.
 - Implements `IDisposable` for proper resource management.
@@ -29,8 +29,8 @@ The `H264Decoder` class wraps the Cisco OpenH264 library to provide efficient H.
 
 | Constructor | Description |
 |------------|-------------|
-| `H264Decoder()` | Creates a new instance using the default Cisco DLL name. |
-| `H264Decoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path. |
+| `H264Decoder()` | Creates a new instance using the default Cisco DLL name defined in `Defines.CiscoDllName`.<br/> Will throw exception if library cant be found|
+| `H264Decoder(string ciscoDllPath)` | Creates a new instance using the specified Cisco DLL path.<br/> Will throw exception if library cant be found|
 
 ---
 
@@ -51,16 +51,16 @@ The `H264Decoder` class wraps the Cisco OpenH264 library to provide efficient H.
 | `GetOption<T>(DECODER_OPTION option, out T value)` | `bool` | Gets a decoder option. |
 | `GetOptionRef<T>(DECODER_OPTION option, ref T value)` | `bool` | Gets a decoder option, allowing reuse of the value. |
 | `SetOption<T>(DECODER_OPTION option, T value)` | `bool` | Sets a decoder option. |
-| `Decode(byte[] encoded, int offset, int count, bool noDelay, out DecodingState state, out YUVImagePointer yuv)` | `bool` | Decodes encoded data into YUV420Planar (YV12) image. |
-| `Decode(EncodedData data, bool noDelay, out DecodingState state, out YUVImagePointer yuv)` | `bool` | Decodes encoded data into YUV420Planar (YV12) image. |
-| `Decode(EncodedData data, bool noDelay, out DecodingState state, ref YuvImage yuv)` | `bool` | Decodes encoded data into provided YuvImage memory. |
+| `Decode(byte[] encoded, int offset, int count, bool noDelay, out DecodingState state, out YUVImagePointer yuv)` | `bool` | Decodes encoded data into YUV420Planar (YV12) image.<br/>Data is ephemeral, will be overwritten on next decode |
+| `Decode(EncodedData data, bool noDelay, out DecodingState state, out YUVImagePointer yuv)` | `bool` | Decodes encoded data into YUV420Planar (YV12) image.<br/>Data is ephemeral, will be overwritten on next decode |
+| `Decode(EncodedData data, bool noDelay, out DecodingState state, ref YuvImage yuv)` | `bool` | Decodes encoded data into provided YuvImage. |
 | `Decode(byte[] encoded, int offset, int count, bool noDelay, out DecodingState state, ref YuvImage yuv)` | `bool` | Decodes encoded data into provided YuvImage memory. |
 | `Decode(EncodedData data, bool noDelay, out DecodingState state, ref RgbImage img)` | `bool` | Decodes encoded data into an RGB image. |
 | `Decode(byte[] encoded, int offset, int count, bool noDelay, out DecodingState state, ref RgbImage img)` | `bool` | Decodes encoded data into an RGB image. |
 | `Dispose()` | `void` | Disposes of the decoder and releases native resources. |
 
 ---
-## Decoding State
+## Decoding State Flags
 | Value      | Name                  | Description                                                                 | Category              |
 |------------|-----------------------|-----------------------------------------------------------------------------|-----------------------|
 | 0x00       | dsErrorFree           | bit stream error-free                                                       | Bitstream Parsing     |
@@ -88,8 +88,7 @@ using (var decoder = new H264Decoder())
     byte[] buffer // some encoded data located
     int offset = 0 ;
     int count = 256;
-    YUVImagePointer yuvPtr;
-    if (decoder.Decode(buffer, offset, count, noDelay: true, out DecodingState state, yuvPtr))
+    if (decoder.Decode(buffer, offset, count, noDelay: true, out DecodingState state, out YUVImagePointer  yuvPtr))
     {
         // Process YUV data
     }  
@@ -103,7 +102,7 @@ using (var decoder = new H264Decoder())
     decoder.Initialize();
 
     byte[] buffer // encoded data located
-    int offset = 0 ;
+    int offset = 7 ;
     int count = 256;
     RgbImage rgbImage = new RgbImage(ImageFormat.Rgb, 1280, 720); // Create an RgbImage
     if (decoder.Decode(buffer, offset, count, noDelay: true, out DecodingState state, ref rgbImage))
