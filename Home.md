@@ -1,6 +1,6 @@
-# H264Sharp Documentation
+# H264Sharp
 
-Welcome to the documentation for my project! This wiki provides detailed information about the classes, structures, and functionalities of the project.
+Welcome! This wiki provides detailed information about the classes, structures, and functionalities of the H264Sharp.
 
 ## Table of Contents
 
@@ -28,7 +28,7 @@ To get started with this project, please refer to the following:
 
 ## Data Containers
 
--   **[YuvImage](wiki/YuvImage):** Represents a YUV 420P image.
+-   **[YuvImage](wiki/YuvImage):** Represents a YUV I420P image.
 -   **[RgbImage](wiki/RgbImage):** Represents an RGB or RGBA image with memory management and manipulation methods.
 -   **[EncodedData](wiki/Encoded-Data):** Holds H.264 encoded data and metadata.
 ---
