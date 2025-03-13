@@ -81,6 +81,7 @@ The `H264Decoder` class wraps the Cisco OpenH264 library to provide efficient H.
 ### Creating and Initializing a Decoder
 
 ```csharp
+`YUVImagePointer` is ephemeral, refers to internal buffer, will be overwritten on next decode.
 using (var decoder = new H264Decoder())
 {
     decoder.Initialize(); // Initialize with default parameters
@@ -96,6 +97,7 @@ using (var decoder = new H264Decoder())
 ```
 
 ### Decoding into RGB Image
+Avoid creating new `RgbImage` for each decode, reuse it or pool it.
 ```csharp
 using (var decoder = new H264Decoder())
 {
