@@ -195,7 +195,9 @@ You can convert your Mat into input for the encoder without any copy. Here using
  {
      if (capture.Read(frame))
      {
-         var g = new RgbImage(ImageFormat.Bgr, frame.Width, frame.Height, (int)frame.Step(), new IntPtr(frame.DataPointer));
+         var g = new RgbImage(ImageFormat.Bgr, frame.Width, frame.Height, (int)frame.Step(), 
+                     new IntPtr(frame.DataPointer));
+
          encodedSuccess = encoder.Encode(g, out EncodedData[] ec);
      }
         
