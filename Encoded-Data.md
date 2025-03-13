@@ -39,16 +39,16 @@ The `EncodedData` struct encapsulates the encoded H.264 data along with metadata
 ## Methods
 | Method              | Return Type | Description                                                                 |
 |----------------------|-------------|-----------------------------------------------------------------------------|
-| GetBytes()           | byte[]      | Creates a new managed byte array from the unmanaged data.             |
-| WriteTo(Stream s)    | void        | Copies the unmanaged data to a stream.                               |
-| CopyTo(byte[] buffer, int startIndex) | int         | Copies the unmanaged data to a byte array starting at the specified index. |
+| GetBytes()           | byte[]      | Creates a new managed byte array copies from the unmanaged encoded data.             |
+| WriteTo(Stream s)    | void        | Copies the unmanaged encoded data to a stream.                               |
+| CopyTo(byte[] buffer, int startIndex) | int (num bytes written) | Copies the unmanaged data to a byte array starting at the specified index. |
 
 ### Extentions
 | Method                                          | Return Type | Description                                                                         |
 |-------------------------------------------------|-------------|-------------------------------------------------------------------------------------|
 | GetAllBytes(this EncodedData[] datas)           | byte[]      | Copies an array of EncodedData to a new managed byte array.               |
 | CopyAllTo(this EncodedData[] datas, byte[] toBuffer, int startIndex) | int         | Copies an array of EncodedData to a provided buffer in contiguous order.   |
-| GetTotalSize(this EncodedData[] datas)          | int         | Gets the total size of all bytes in the collection.                         |
+| GetTotalSize(this EncodedData[] datas)          | int         | Gets the total size of all encoded data bytes in the collection.                        |
 
 ## Usage Examples
 ### Copying Encoded Data to a Byte Array
@@ -82,5 +82,5 @@ int totalSize = encodedDataArray.GetTotalSize();
 
 
 ## Remarks
-On single layer(standard use case) for IDR frames you get more than one EncodedData, the first frame is a metadata and it will produce neither an image nor an error when decoded.<br/>
+On single layer(standard use case) for IDR frames you get more than one `EncodedData`, the first frame is a metadata and it will produce neither an image nor an error when decoded.<br/>
 Decoder can work with both frame by frame or merged, That is, you can either give the frames one by one, or merge them together into contiguous bytes and do one shot decoding.
