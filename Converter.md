@@ -18,7 +18,7 @@ Supported Conversions:
 
 ## Overview
 
-The `Converter` class is designed to provide efficient image conversion and memory management functionalities. It leverages SIMD native implementations for performance-critical operations and offers various configurations to optimize.
+The `Converter` class is designed to provide efficient image conversion and memory management functionalities. It leverages SIMD native implementations(AVX2, SSE, NEON) for optimum conversions and offers various configurations to optimize.
 
 ### Features:
 - RGB/BGR/RGBA/BGRA to YUV420P conversion.
@@ -154,3 +154,26 @@ Pixel 6 Pro, Google Tensor SOC<br/>
 |2|402|635|
 |4|429|638|
 |8|466|653|
+
+## Developer notes:
+This development was extremely fun and challenging. SIMD gains with instruction level parallelism over Naïve, Auto Vectorized or Table based implementations was outstanding.
+- On Pixel 6 Neon vs Default implementation, Encoding and Decoding 1000 frames takes 7640ms on NEON and 12688ms on Default implementation. Notice that this is encode and decode operation and bulk of the time is spent on encoder-decoder.
+
+There are some interesting observations I would like to share when I was benchmarking across various platforms:
+#### Custom Thread Pool vs Microsoft Thread Pool
+- On AMD systems such as Ryzen, for some reason I could not understand, Custom thread pool with futex(and windows equivalent) thread wake up was significantly faster than Microsoft thread pool implemented on `ppl.h`.
+
+- - For example 5000 iterations of YUV->RGB-YUV conversion with 16 threads yields 894ms on Custom pool and 2125ms on Microsoft pool on AMD Ryzen 7 3700X. and this trend followed on later generations of Ryzen.
+
+- On Intel systems Both pool performs similar.
+
+- On ARM system where the cache is limited, on raspberry pi 5(which is miles behind Google Tensor chip of Pixel) parallelization is actually yields worse performance than single thread(more thread, worse it gets).
+
+
+#### Thread wake up times
+
+- Interestingly, Ryzen systems thread wakeup time (WaitOnAddress and WakeByAddressSingle) was faster (about 20-25 microseconds) compared to high end intel i9 13800hx (about 50-60 and can go up to 200 microseconds).
+
+- And on he test with Raspberry Pi which uses Ubuntu server as OS, the latency was surprisingly lower (8-9 microseconds.)
+
+Cheers
