@@ -181,4 +181,5 @@ There are some interesting observations I would like to share when I was benchma
 
 - And on the test with Raspberry Pi which uses Ubuntu server as OS, the latency was surprisingly lower (8-9 microseconds.)
 
-Cheers
+If you have read up until this point, you are awesome
+Cheers!
