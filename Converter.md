@@ -14,6 +14,7 @@ Supported Conversions:
 - [Converter Options](#converter-options)
 - [Usage Examples](#usage-examples)
 - [Remarks](#remarks)
+- [Developer Notes](#developer-notes)
 ---
 
 ## Overview
@@ -155,7 +156,8 @@ Pixel 6 Pro, Google Tensor SOC<br/>
 |4|429|638|
 |8|466|653|
 
-## Developer notes:
+## Developer Notes:
+
 This development was extremely fun and challenging. SIMD gains with instruction level parallelism over Naïve, Auto Vectorized or Table based implementations was outstanding.
 - On Pixel 6 Neon vs Default implementation, Encoding and Decoding 1000 frames takes 7640ms on NEON and 12688ms on Default implementation. Notice that this is encode and decode operation and bulk of the time is spent on encoder-decoder.
 
