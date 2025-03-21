@@ -4,13 +4,12 @@
 You can map an already existing native RGB image source. BGR is mainly implemented because of OpenCV API where you can reference a BGR Mat. You can also reference a managed byte array.
 
 ```csharp
-IntPtr nativeRGBImage = ..some source;
-// Will hold a reference and metadata
+IntPtr nativeRGBImage = ..some native source;
 var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, nativeRGBImage);
 
 // Or managed
-byte[] managedImage =some managed image source..
-var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, managedImage, offset, count);
+byte[] managedImageBytes = some managed source..
+var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, managedImageBytes, offset, count);
 ```
 
 ### YUV Image Input
