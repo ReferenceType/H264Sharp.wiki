@@ -1,7 +1,7 @@
 
 ## Input Data
 
-You can map an already existing native RGB image source. BGR is mainly implemented because of OpenCV API where you can reference a BGR Mat. You can also reference a managed byte array with this class.
+You can map an already existing native RGB image source. BGR is mainly implemented because of OpenCV API where you can reference a BGR Mat. You can also reference a managed byte array.
 
 ```csharp
 IntPtr nativeRGBImage = ..some source;
@@ -9,7 +9,7 @@ IntPtr nativeRGBImage = ..some source;
 var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, nativeRGBImage);
 
 // Or managed
-byte[] managedImage =...
+byte[] managedImage =some managed image source..
 var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, managedImage, offset, count);
 ```
 
@@ -18,13 +18,13 @@ var rgba = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h, managedImage, offset, c
 You can reference a native source YUV I420 planar image.
 
 ```csharp
-IntPtr Y = ..some source;
-IntPtr U = ..some source;
-IntPtr V = ..some source;
-YUVImagePointer yuvp = new YUVImagePointer(Y, U, V, width, height, strideY, strideUV);
+IntPtr Y = ..;
+IntPtr U = ..;
+IntPtr V = ..;
+var yuvp = new YUVImagePointer(Y, U, V, width, height, strideY, strideUV);
 
-IntPtr YuvContiguous = IntPtr.Zero;
-YUVImagePointer yuvp = new YUVImagePointer(YuvContiguous, width, height);
+IntPtr Yuv = ..some YUV Source;
+var yuvp = new YUVImagePointer(Yuv, width, height);
 ```
 
 ### YUV NV12 Image Input
@@ -32,12 +32,12 @@ YUVImagePointer yuvp = new YUVImagePointer(YuvContiguous, width, height);
 In this format, U and V are interleaved. This is an extremely common native camera output format.
 
 ```csharp
-IntPtr Y = ..some source;
-IntPtr UV = ..some source;
-YUVNV12ImagePointer yuvNv12 = new YUVNV12ImagePointer(Y, UV, width, height, strideY, strideUV);
+IntPtr Y = ..;
+IntPtr UV = ..;
+var yuvNv12 = new YUVNV12ImagePointer(Y, UV, width, height, strideY, strideUV);
 
-IntPtr YuvNV12Contiguous = ..some source;
-YUVNV12ImagePointer yuvNv12 = new YUVNV12ImagePointer(YuvNV12Contiguous, width, height);
+IntPtr YuvNV12Contiguous = ..;
+var yuvNv12 = new YUVNV12ImagePointer(YuvNV12Contiguous, width, height);
 ```
 
 YUV formats provide more efficient encoding because they bypass the RGB-to-YUV conversion.
@@ -49,11 +49,11 @@ YUV formats provide more efficient encoding because they bypass the RGB-to-YUV c
 For output from the decoder, you can allocate an RGB format image container.
 
 ```csharp
-// Will allocate w*h*3 native bytes
+// Will allocate w*h*4 native bytes
 var rgba = new RgbImage(H264Sharp.ImageFormat.Rgba, w, h);
 var bgra = new RgbImage(H264Sharp.ImageFormat.Bgra, w, h);
 
-// Will allocate w*h*4 native bytes
+// Will allocate w*h*3 native bytes
 var rgb = new RgbImage(H264Sharp.ImageFormat.Rgb, w, h);
 var bgr = new RgbImage(H264Sharp.ImageFormat.Bgr, w, h);
 ```
@@ -150,7 +150,7 @@ foreach (byte[] encoded in encodedFrames)
 }
 ```
 ## WPF
-Yuo can write your rgb output to an image on wpf
+You can write your rgb output to an image on WPF
 ```xaml
 <Image x:Name="Decoded" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,10,10"></Image>
 ```
